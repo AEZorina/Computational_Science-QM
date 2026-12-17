@@ -7,7 +7,7 @@
   "cells": [
     {
       "id": "Hbol",
-      "code_hash": "b7cac2b083ed9a832b39cfba64759f3e",
+      "code_hash": "c0bc3fe45a490b882a67f1c6ac4b4a42",
       "outputs": [
         {
           "type": "data",
@@ -16,7 +16,14 @@
           }
         }
       ],
-      "console": []
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "helloworld\n",
+          "mimetype": "text/plain"
+        }
+      ]
     }
   ]
 }

@@ -9,6 +9,8 @@ def _():
     import numpy as np
     import matplotlib.pyplot as plt
 
+    print("helloworld")
+
 
 if __name__ == "__main__":
     app.run()
