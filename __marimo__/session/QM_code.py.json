@@ -8,6 +8,12 @@
     {
       "id": "Hbol",
       "code_hash": "f7cc2bbfc6ed55e56cc5e98606095cef",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "evkD",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
       "outputs": [
         {
           "type": "data",
@@ -16,14 +22,26 @@
           }
         }
       ],
-      "console": [
+      "console": []
+    },
+    {
+      "id": "nqrn",
+      "code_hash": "6d847e5dc1f20a6b8a66883e9fce420f",
+      "outputs": [
         {
-          "type": "stream",
-          "name": "stdout",
-          "text": "helloworld\ndoei world\n",
-          "mimetype": "text/plain"
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"deel-1\">Deel 1</h2></span>"
+          }
         }
-      ]
+      ],
+      "console": []
+    },
+    {
+      "id": "xNbo",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
     }
   ]
 }
