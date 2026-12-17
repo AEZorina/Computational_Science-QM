@@ -7,7 +7,7 @@
   "cells": [
     {
       "id": "Hbol",
-      "code_hash": "c0bc3fe45a490b882a67f1c6ac4b4a42",
+      "code_hash": "f7cc2bbfc6ed55e56cc5e98606095cef",
       "outputs": [
         {
           "type": "data",
@@ -20,7 +20,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "helloworld\n",
+          "text": "helloworld\ndoei world\n",
           "mimetype": "text/plain"
         }
       ]

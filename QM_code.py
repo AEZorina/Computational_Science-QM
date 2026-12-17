@@ -10,6 +10,7 @@ def _():
     import matplotlib.pyplot as plt
 
     print("helloworld")
+    print('doei world')
 
 
 if __name__ == "__main__":
