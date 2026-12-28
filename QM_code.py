@@ -29,6 +29,13 @@ def _(mo):
     """)
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### QM5.1
+    """)
+
+
 @app.cell
 def _(np, plt):
     #defining constants
@@ -128,17 +135,17 @@ def _(D, dx, lmbd, np, x):
     measured_widths = []
 
     #defining a function for the amplitude and the derivative to find roots using Newton's method
-    def amplitude(X,psi):
+    def amplitude(X,psi,x):
         return np.real(dx*np.sum(psi*np.exp(-2j*np.pi*x*X/(lmbd*D))))
 
-    def derivative(X,psi):
+    def derivative(X,psi,x):
         return np.real(dx*np.sum(psi*(-2j*np.pi*x/(lmbd*D))*np.exp(-2j*np.pi*x*X/(lmbd*D))))
 
     #defining a function for Newton's method
-    def Newton(X0, func, derivative, psi, epsilon):
+    def Newton(X0, func, derivative, psi,x , epsilon):
         error=1
         while error>epsilon:
-            X_new = X0 - func(X0,psi)/derivative(X0,psi)
+            X_new = X0 - func(X0,psi,x)/derivative(X0,psi,x)
             error = abs(X_new-X0)
             X0 = X_new
         return X0,error
@@ -154,8 +161,8 @@ def _(D, dx, lmbd, np, x):
 
         #finding the first zeros (left and right of the central peak) using Newton's method
         #starting value close to theoretical value as initial guess
-        X0_left, error_left = Newton(-0.75*X0, amplitude, derivative, psi_0_2, 1e-12)
-        X0_right, error_right = Newton(0.75*X0, amplitude, derivative, psi_0_2, 1e-12)
+        X0_left, error_left = Newton(-0.75*X0, amplitude, derivative, psi_0_2,x , 1e-12)
+        X0_right, error_right = Newton(0.75*X0, amplitude, derivative, psi_0_2,x , 1e-12)
 
         #calculating the measured width
         measured_width = X0_right - X0_left
@@ -168,6 +175,7 @@ def _(D, dx, lmbd, np, x):
     print('Slit width (nm) | Measured width (mm) | Theoretical width (mm)')
     for i in range(len(a_values)):
         print(f'{a_values[i]*1e9:.0f} | {measured_widths[i]*1e3:.3f} | {theory_widths[i]*1e3:.3f}')
+    return Newton, amplitude, derivative
 
 
 @app.cell(hide_code=True)
@@ -179,9 +187,133 @@ def _(mo):
     """)
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### QM5.2
+    """)
+
+
 @app.cell
-def _():
+def _(D, Lx, lmbd, np):
     a2 = 100*1e-9 #m (slit width)
+    dx_values = np.array([5,2,1,0.5])*1e-9 #m (grid spacings)
+    # Lx is defined earlier with the correct value of 32e-6 m.
+
+    #computing P(X) for the given values of dx af fixed Lx=32 micro m:
+    max_differences = []
+
+    for j in dx_values:
+        N2 = int(Lx/j)
+        x2 = (np.arange(N2)-N2/2)*j
+
+        #building psi_0 for a single slit
+        psi_02 = 1/np.sqrt(a2) * (x2<a2/2) * (x2>-a2/2)
+
+        #taking fourier transform of psi_0
+        F2 = np.fft.fft(psi_02)
+        f2 = np.fft.fftfreq(N2,j)
+
+        X2 = lmbd*D*f2
+
+        #calculating and normalising the density on the screen P
+        P2 = j**2/(lmbd*D) * np.abs(F2)**2
+
+        X_shift2 = np.fft.fftshift(X2)
+        P_shift2 = np.fft.fftshift(P2)
+
+        #theoretical probability density
+        ##P1_theory = a2/(lmbd*D)* ((np.sin(np.pi*a2*X_shift2/(lmbd*D))*D*lmbd/(np.pi*a2*X_shift2)))**2
+        #using np.sinc to solve problem at X=0 deviding by 0:
+        P1_theory = a2/(lmbd*D) * np.sinc(a2*X_shift2/(lmbd*D))**2
+
+        #only considering |X|<5 mm
+        mask = np.abs(X_shift2) < 5e-3
+
+        #maximum differences
+        max_difference = np.max(np.abs(P_shift2[mask]-P1_theory[mask]))
+        max_differences.append(max_difference)
+
+    #tabulating the largest difference between P and P1 for |X| < 5mm
+    print('dx (nm) | max difference')
+    for i_ in range(len(dx_values)):
+        print(f'{dx_values[i_]*1e9} | {max_differences[i_]:.4f}')
+    return (a2,)
+
+
+@app.cell
+def _(D, Newton, a2, amplitude, derivative, dx, lmbd, np):
+    Lx_values = np.array([4,8,32,128])*1e-6 #m
+    #dx is defined earlier with the correct value of 1e-9 m.
+    #a is defined earlier with the correct value of 100e-9 m. (as a2)
+
+    screen_spacings = []
+    measured_widths2 = []
+
+    for _Lx in Lx_values:
+        N3 = int(_Lx/dx)
+        x3 = (np.arange(N3)-N3/2)*dx
+    
+        #building psi_0 for a single slit
+        psi_03 = 1/np.sqrt(a2) * (x3<a2/2) * (x3>-a2/2)
+
+        #taking fourier transform of psi_0
+        F3 = np.fft.fft(psi_03)
+        f3 = np.fft.fftfreq(N3,dx)
+
+        X3= lmbd*D*f3
+
+        #calculating and normalising the density on the screen P
+        P3 = dx**2/(lmbd*D) * np.abs(F3)**2
+
+        X_shift3 = np.fft.fftshift(X3)
+        P_shift3 = np.fft.fftshift(P3)    
+
+        screen_spacings.append(lmbd*D/_Lx)
+        X02 = lmbd*D/a2
+
+        X0_left2, error_left2 = Newton(-0.75*X02, amplitude, derivative, psi_03, x3, 1e-12)
+        X0_right2, error_right2 = Newton(0.75*X02, amplitude, derivative, psi_03, x3, 1e-12)
+        measured_widths2.append(X0_right2-X0_left2)
+
+    #tabulating the screen spacing and the measured width of the central peak
+    print('Lx (micro m) | Screen spacing (mm) | Measured width (mm)')
+    for i__ in range(len(Lx_values)):
+        print(f'{Lx_values[i__]*1e6} | {screen_spacings[i__]*1e3} | {measured_widths2[i__]*1e3}')
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The first change (decreasing the screen spacing) while $L_x$ says constant:
+
+    If $\Delta x$ decreases while $L_x$ stays constant, the slit has more gridpoints (the gridpoints are closer together). This results in a more accurate slit, because of the increase in grid points. Therefore, the diffraction pattern becomes more accurate and $P(X)$ alignes better with $P_1(X)$. Since $L_x$ is held constant, $\Delta X$ doesn't change.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The second change (adding zeros around the slit and increasing Lx) while $\delta x$ remains constant:
+
+    An increase in $L_x$ while $\delta x$ remains constant causes the spacing between screen points to be smaller, since $\Delta X$ = $\frac{\lambda D}{L_x}$. As a result, the diffraction pattern does not change, but becomes more detailed. The precision of the central peak width measurement depends on the screen spacing $\Delta X$. The positions of the first zeros can be determined more accurately with smaller spacings.
+
+    The theoretical width of the central peak remains constant while increasing $L_x$, since increasing $L_x$ improves the numerical resolution of the measurement, but does not change the actual width of the central peak.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Part2
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ###QM5.3
+    """)
 
 
 if __name__ == "__main__":

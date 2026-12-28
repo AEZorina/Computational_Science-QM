@@ -52,6 +52,19 @@
       "console": []
     },
     {
+      "id": "xVrF",
+      "code_hash": "238ee07ead3c2681b4167e95b165db9f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"qm51\">QM5.1</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
       "id": "bkHC",
       "code_hash": "c51b096ee7e2c07252fac7993a3198d8",
       "outputs": [
@@ -110,6 +123,12 @@
           "mimetype": "text/plain"
         },
         {
+          "type": "stream",
+          "name": "stderr",
+          "text": "C:\\Users\\l.hekman\\AppData\\Local\\Temp\\marimo_8196\\__marimo__cell_bkHC_.py:12: RuntimeWarning: invalid value encountered in divide\n  return a/(lmbd*D)* ((np.sin(np.pi*a*X/(lmbd*D))*D*lmbd/(np.pi*a*X)))**2\n",
+          "mimetype": "text/plain"
+        },
+        {
           "type": "streamMedia",
           "name": "media",
           "mimetype": "application/vnd.marimo+mimebundle",
@@ -118,8 +137,8 @@
       ]
     },
     {
-      "id": "IoHS",
-      "code_hash": "ec65ef4d449031e7913e3e80b5147140",
+      "id": "Xref",
+      "code_hash": "80beed190b221a3aefa829f0456745f9",
       "outputs": [
         {
           "type": "data",
@@ -138,7 +157,7 @@
       ]
     },
     {
-      "id": "aUzW",
+      "id": "SFPL",
       "code_hash": "b2c313cb7fc8af0b2bcc303228053fce",
       "outputs": [
         {
@@ -151,13 +170,105 @@
       "console": []
     },
     {
-      "id": "YKmO",
-      "code_hash": "573b2f667f53fa52e203d0b560a48c9b",
+      "id": "RvHi",
+      "code_hash": "a010b6747cc86f867f2cfdc35bfeced4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"qm52\">QM5.2</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "7949d7f224785990b5fcd79d27cde59d",
       "outputs": [
         {
           "type": "data",
           "data": {
             "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "dx (nm) | max difference\n5.0 | 102.5000\n2.0 | 0.1355\n1.0 | 0.0335\n0.5 | 0.0083\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "UEWI",
+      "code_hash": "9e89bf1a8c94da62205a73dad5d02cf7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Lx (micro m) | Screen spacing (mm) | Measured width (mm)\n4.0 | 0.025 | 2.0\n8.0 | 0.0125 | 2.0\n32.0 | 0.003125 | 2.0\n128.0 | 0.00078125 | 2.0\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "QfUR",
+      "code_hash": "9715a2b3870ffc5780b26efa9e93ed5c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The first change (decreasing the screen spacing) while <marimo-tex class=\"arithmatex\">||(L_x||)</marimo-tex> says constant:</span>\n<span class=\"paragraph\">If <marimo-tex class=\"arithmatex\">||(\\Delta x||)</marimo-tex> decreases while <marimo-tex class=\"arithmatex\">||(L_x||)</marimo-tex> stays constant, the slit has more gridpoints (the gridpoints are closer together). This results in a more accurate slit, because of the increase in grid points. Therefore, the diffraction pattern becomes more accurate and <marimo-tex class=\"arithmatex\">||(P(X)||)</marimo-tex> alignes better with <marimo-tex class=\"arithmatex\">||(P_1(X)||)</marimo-tex>. Since <marimo-tex class=\"arithmatex\">||(L_x||)</marimo-tex> is held constant, <marimo-tex class=\"arithmatex\">||(\\Delta X||)</marimo-tex> doesn't change.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SWWI",
+      "code_hash": "e3cfad41fb737efcae7c6b9e6a0c4b8e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The second change (adding zeros around the slit and increasing Lx) while <marimo-tex class=\"arithmatex\">||(\\delta x||)</marimo-tex> remains constant:</span>\n<span class=\"paragraph\">An increase in <marimo-tex class=\"arithmatex\">||(L_x||)</marimo-tex> while <marimo-tex class=\"arithmatex\">||(\\delta x||)</marimo-tex> remains constant causes the spacing between screen points to be smaller, since <marimo-tex class=\"arithmatex\">||(\\Delta X||)</marimo-tex> = <marimo-tex class=\"arithmatex\">||(\\frac{\\lambda D}{L_x}||)</marimo-tex>. As a result, the diffraction pattern does not change, but becomes more detailed. The precision of the central peak width measurement depends on the screen spacing <marimo-tex class=\"arithmatex\">||(\\Delta X||)</marimo-tex>. The positions of the first zeros can be determined more accurately with smaller spacings.</span>\n<span class=\"paragraph\">The theoretical width of the central peak remains constant while increasing <marimo-tex class=\"arithmatex\">||(L_x||)</marimo-tex>, since increasing <marimo-tex class=\"arithmatex\">||(L_x||)</marimo-tex> improves the numerical resolution of the measurement, but does not change the actual width of the central peak.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iAGb",
+      "code_hash": "3220bf30efdf1c447a4f126ec69fb9c4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"part2\">Part2</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "oqvQ",
+      "code_hash": "9ab10bf70a1d82da2c85831f88f1e7d0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"qm53\">QM5.3</h3></span>"
           }
         }
       ],
