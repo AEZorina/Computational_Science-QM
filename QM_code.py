@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.26.1"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
@@ -27,6 +27,7 @@ def _(mo):
     mo.md(r"""
     ##Part 1
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -34,6 +35,7 @@ def _(mo):
     mo.md(r"""
     ### QM5.1
     """)
+    return
 
 
 @app.cell
@@ -59,7 +61,7 @@ def _(np, plt):
     _ax.set_ylabel(r"$P_1(X)$ (m$^{-1}$)")
     _ax.ticklabel_format(axis='x', style='sci', scilimits=(0, 0))
     plt.show()
-    return D, P1, a, lmbd
+    return D, P1, a, d, lmbd
 
 
 @app.cell
@@ -121,6 +123,7 @@ def _(D, Lx, N, P1, dx, lmbd, np, plt, psi_0, scipy):
     #_ax.ticklabel_format(axis='x', style='sci', scilimits=(0, 0))
     #_ax.set_xlim(-4,4)
     plt.show()
+    return X_shift, dX
 
 
 @app.cell
@@ -185,6 +188,7 @@ def _(mo):
 
     The measured widths are in line with the theoretical values. Minor differences can occur due to the accuracy of the chosen root-finding method (Newton's method in this case) or because of the finite resolution of the numerical grid (or roundinng-errors).
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -192,6 +196,7 @@ def _(mo):
     mo.md(r"""
     ### QM5.2
     """)
+    return
 
 
 @app.cell
@@ -253,7 +258,7 @@ def _(D, Newton, a2, amplitude, derivative, dx, lmbd, np):
     for _Lx in Lx_values:
         N3 = int(_Lx/dx)
         x3 = (np.arange(N3)-N3/2)*dx
-    
+
         #building psi_0 for a single slit
         psi_03 = 1/np.sqrt(a2) * (x3<a2/2) * (x3>-a2/2)
 
@@ -280,6 +285,7 @@ def _(D, Newton, a2, amplitude, derivative, dx, lmbd, np):
     print('Lx (micro m) | Screen spacing (mm) | Measured width (mm)')
     for i__ in range(len(Lx_values)):
         print(f'{Lx_values[i__]*1e6} | {screen_spacings[i__]*1e3} | {measured_widths2[i__]*1e3}')
+    return
 
 
 @app.cell(hide_code=True)
@@ -289,6 +295,7 @@ def _(mo):
 
     If $\Delta x$ decreases while $L_x$ stays constant, the slit has more gridpoints (the gridpoints are closer together). This results in a more accurate slit, because of the increase in grid points. Therefore, the diffraction pattern becomes more accurate and $P(X)$ alignes better with $P_1(X)$. Since $L_x$ is held constant, $\Delta X$ doesn't change.
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -300,6 +307,7 @@ def _(mo):
 
     The theoretical width of the central peak remains constant while increasing $L_x$, since increasing $L_x$ improves the numerical resolution of the measurement, but does not change the actual width of the central peak.
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -307,13 +315,201 @@ def _(mo):
     mo.md(r"""
     ## Part2
     """)
+    return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ###QM5.3
+    ### QM5.3
     """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    #### Question 1
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.image(src="QM5.3 - Question 1.jpeg", width=800)
+
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    #### Questions 2 & 3
+    """)
+    return
+
+
+@app.cell
+def _(D, a, d, dX, dx, lmbd, np, x):
+    #Linkerspleet (midden op -d/2) ---
+    _A_L = ((x >= -d/2 - a/2) & (x < -d/2 + a/2))
+    _psi_L = _A_L / np.sqrt(np.sum(np.abs(_A_L)**2) * dx)
+
+    _psi_tilde_L = np.fft.fftshift(np.fft.fft(_psi_L)) * dx
+    Phi_L = _psi_tilde_L / np.sqrt(lmbd * D)
+
+    #Rechterspleet (midden op +d/2) ---
+    _A_R = ((x >= +d/2 - a/2) & (x < +d/2 + a/2))
+    _psi_R = _A_R / np.sqrt(np.sum(np.abs(_A_R)**2) * dx)
+
+    _psi_tilde_R = np.fft.fftshift(np.fft.fft(_psi_R)) * dx
+    Phi_R = _psi_tilde_R / np.sqrt(lmbd * D)
+
+    #Kansdichtheden P_both, P_mix en interferentieterm tussen de spleten
+    P_both = np.abs(Phi_L + Phi_R)**2 / 2
+    P_mix  = (np.abs(Phi_L)**2 + np.abs(Phi_R)**2) / 2 #50/50 mengsel: 1 spleet per keer open (kansen)
+    interf = P_both - P_mix
+
+    #Normalisatie check en vergelijking met 2 spleten tegelijk op 2 manieren:
+    print("Integraal P_both dX:", np.sum(P_both) * dX)
+    print("Integraal P_mix dX :", np.sum(P_mix) * dX)
+
+    #3e manier apertures beide open zetten en dan FFT nemen
+    _A_dubbel = _A_L + _A_R
+    _psi_dubbel = _A_dubbel / np.sqrt(np.sum(np.abs(_A_dubbel)**2) * dx)
+    _Phi_dubbel = np.fft.fftshift(np.fft.fft(_psi_dubbel)) * dx / np.sqrt(lmbd * D)
+    _P_dubbel = np.abs(_Phi_dubbel)**2
+
+    print("Max verschil met directe 2-spleten FFT:", np.max(np.abs(P_both - _P_dubbel)))
+
+    return P_both, P_mix, interf
+
+
+@app.cell
+def _(P_both, P_mix, X_shift, interf, plt):
+    #Plots P_both, P_mix en de interferentieterm (tussen de 2 spleten)
+    _fig, _ax = plt.subplots()
+    _ax.plot(X_shift*1e3, P_both*1e-3, label='P_both(X)')
+    _ax.plot(X_shift*1e3, P_mix*1e-3, '--', label='P_mix(X)')
+    _ax.plot(X_shift*1e3, interf*1e-3, ':', label='Interference term')
+    _ax.set_xlim(-2, 2)
+    _ax.set_xlabel('$X$ (mm)')
+    _ax.set_ylabel(r'$P(X)$ (mm$^{-1}$)')
+    _ax.legend()
+    plt.show()
+
+
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    #### Question 4
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    1. How opening a second slit can reduce the detection probability at certain positions:
+    - Because the left slit is located at x = -d/2 and the right slit at x = +d/2, the waves Phi_L(X) and Phi_R(X) arrive at the screen with a path-length difference, which causes a phase difference = 2*pi*d*X / (lambdaD).
+    - At positions X where the two waves arrive out of phase (phase difference = pi, 3pi, ...), the interference term Re(Phi_L* Phi_R) becomes negative (destructive interference). Therefore, P_both = P_mix + Re(Phi_L* Phi_R) becomes smaller than P_mix, and drops to zero at the dark fringes.
+
+    2. Why the 50/50 mixture (P_mix) is different:
+    - In the 50/50 mixture, only one slit is open at a time, so each particle passes through one specific slit and is not in a superposition of both slits. Between the aperture and the screen, there is no second wave to interfere with. The interference term Re(Phi_L* Phi_R) is zero and we simply add the two individual positive probabilities: P_mix = 1/2 * |Phi_L|^2 + 1/2 * |Phi_R|^2, giving a pattern without dark interference fringes.
+
+    3. How total probability is conserved:
+    - At positions where the waves are in phase (constructive interference), Re(Phi_L* Phi_R) is positive (making P_both up to twice as large as P_mix), which cancels out the negative troughs from destructive interference. Integrated over the whole screen, the integral of Re(Phi_L* Phi_R) dX equals 0, so the integral of P_both dX = integral of P_mix dX = 1.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### QM5.4
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    #### Questions 1 & 2
+    """)
+    return
+
+
+@app.cell
+def _(D, X_shift, a, dx, lmbd, np, x):
+
+    d_values_4 = np.array([300, 400, 600]) * 1e-9 # m (spleetafstanden)
+    theory_max_4 = lmbd * D / d_values_4
+    sim_max_4 = []
+
+    for _d in d_values_4:
+        #Linkerspleet maken en normaliseren (midden op -_d/2)
+        _left_edge_L = -_d/2 - a/2
+        _right_edge_L = -_d/2 + a/2
+        _mask_L = (x >= _left_edge_L) & (x < _right_edge_L)
+        _psi_L = _mask_L / np.sqrt(np.sum(np.abs(_mask_L)**2) * dx)
+
+        #Rechterspleet
+        _left_edge_R = +_d/2 - a/2
+        _right_edge_R = +_d/2 + a/2
+        _mask_R = (x >= _left_edge_R) & (x < _right_edge_R)
+        _psi_R = _mask_R / np.sqrt(np.sum(np.abs(_mask_R)**2) * dx)
+
+        #Fouriertransformaties berekenen voor de linker- en rechterspleet
+        _F_L = np.fft.fft(_psi_L)
+        _Phi_L = np.fft.fftshift(_F_L) * dx / np.sqrt(lmbd * D)
+
+        _F_R = np.fft.fft(_psi_R)
+        _Phi_R = np.fft.fftshift(_F_R) * dx / np.sqrt(lmbd * D)
+
+        #Kansdichtheid P_both
+        _P_both = np.abs(_Phi_L + _Phi_R)**2 / 2
+
+        #Het eerste zij-maximum rechts van X = 0 (rond lmbd*D/_d)
+        _X_estimate = lmbd * D / _d
+        _peak_region = (X_shift > 0.5 * _X_estimate) & (X_shift < 1.5 * _X_estimate)
+    
+        _X_region = X_shift[_peak_region]
+        _P_region = _P_both[_peak_region]
+    
+        _idx_max = np.argmax(_P_region)
+        sim_max_4.append(_X_region[_idx_max])
+
+    sim_max_4 = np.array(sim_max_4)
+
+    # 6. Tabel printen met de gemeten en theoretische positie van het eerste maximum
+    print('Slit separation d (nm) | Simulated 1st max (mm) | Theoretical lambda*D/d (mm)')
+    for _i in range(len(d_values_4)):
+        print(f'{d_values_4[_i]*1e9:.0f} | {sim_max_4[_i]*1e3:.4f} | {theory_max_4[_i]*1e3:.4f}')
+
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    #### Question 3
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    - Broad envelope (a): The slit width a sets the broad envelope (which matches P_mix from QM5.3). Because each individual slit has a finite width a, waves coming from different parts of the same slit partially cancel each other out at larger angles on the screen. As a result, the individual sub-waves Phi_L and Phi_R both weaken as X increases, forming the wide envelope with first zeros at X = +- lambda*D / a.
+
+    - Fine fringes (d): The slit separation d sets the fine fringes through the interference term Re(Phi_L* Phi_R). Because the particle emerges in a superposition of both slits separated by distance d, the path-length difference between the two sub-waves Phi_L and Phi_R changes rapidly across the screen (since d > a), producing fast constructive and destructive interference spaced by about lambda*D / d.
+
+    - Why the maxima are slightly shifted: Exactly at X = lambdaD / d, the two sub-waves Phi_L and Phi_R are perfectly in phase, but both sub-waves have already weakened due to single-slit diffraction (so P_mix and the amplitude of Re(Phi_L* Phi_R) slope downward). Slightly closer to the center (X < lambda*D / d), the two sub-waves are nearly in phase while their individual amplitudes are still stronger, shifting the total peak of P_both slightly toward X = 0.
+    """)
+    return
 
 
 if __name__ == "__main__":
