@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 
@@ -27,7 +27,6 @@ def _(mo):
     mo.md(r"""
     ##Part 1
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -35,7 +34,6 @@ def _(mo):
     mo.md(r"""
     ### QM5.1
     """)
-    return
 
 
 @app.cell
@@ -188,7 +186,6 @@ def _(mo):
 
     The measured widths are in line with the theoretical values. Minor differences can occur due to the accuracy of the chosen root-finding method (Newton's method in this case) or because of the finite resolution of the numerical grid (or roundinng-errors).
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -196,7 +193,6 @@ def _(mo):
     mo.md(r"""
     ### QM5.2
     """)
-    return
 
 
 @app.cell
@@ -285,7 +281,6 @@ def _(D, Newton, a2, amplitude, derivative, dx, lmbd, np):
     print('Lx (micro m) | Screen spacing (mm) | Measured width (mm)')
     for i__ in range(len(Lx_values)):
         print(f'{Lx_values[i__]*1e6} | {screen_spacings[i__]*1e3} | {measured_widths2[i__]*1e3}')
-    return
 
 
 @app.cell(hide_code=True)
@@ -295,7 +290,6 @@ def _(mo):
 
     If $\Delta x$ decreases while $L_x$ stays constant, the slit has more gridpoints (the gridpoints are closer together). This results in a more accurate slit, because of the increase in grid points. Therefore, the diffraction pattern becomes more accurate and $P(X)$ alignes better with $P_1(X)$. Since $L_x$ is held constant, $\Delta X$ doesn't change.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -307,7 +301,6 @@ def _(mo):
 
     The theoretical width of the central peak remains constant while increasing $L_x$, since increasing $L_x$ improves the numerical resolution of the measurement, but does not change the actual width of the central peak.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -315,7 +308,6 @@ def _(mo):
     mo.md(r"""
     ## Part2
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -323,7 +315,6 @@ def _(mo):
     mo.md(r"""
     ### QM5.3
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -331,14 +322,11 @@ def _(mo):
     mo.md(r"""
     #### Question 1
     """)
-    return
 
 
 @app.cell
 def _(mo):
     mo.image(src="QM5.3 - Question 1.jpeg", width=800)
-
-    return
 
 
 @app.cell(hide_code=True)
@@ -346,7 +334,6 @@ def _(mo):
     mo.md(r"""
     #### Questions 2 & 3
     """)
-    return
 
 
 @app.cell
@@ -381,7 +368,6 @@ def _(D, a, d, dX, dx, lmbd, np, x):
     _P_dubbel = np.abs(_Phi_dubbel)**2
 
     print("Max verschil met directe 2-spleten FFT:", np.max(np.abs(P_both - _P_dubbel)))
-
     return P_both, P_mix, interf
 
 
@@ -389,6 +375,8 @@ def _(D, a, d, dX, dx, lmbd, np, x):
 def _(P_both, P_mix, X_shift, interf, plt):
     #Plots P_both, P_mix en de interferentieterm (tussen de 2 spleten)
     _fig, _ax = plt.subplots()
+
+
     _ax.plot(X_shift*1e3, P_both*1e-3, label='P_both(X)')
     _ax.plot(X_shift*1e3, P_mix*1e-3, '--', label='P_mix(X)')
     _ax.plot(X_shift*1e3, interf*1e-3, ':', label='Interference term')
@@ -398,7 +386,6 @@ def _(P_both, P_mix, X_shift, interf, plt):
     _ax.legend()
     plt.show()
 
-
     return
 
 
@@ -407,7 +394,6 @@ def _(mo):
     mo.md(r"""
     #### Question 4
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -423,7 +409,6 @@ def _(mo):
     3. How total probability is conserved:
     - At positions where the waves are in phase (constructive interference), Re(Phi_L* Phi_R) is positive (making P_both up to twice as large as P_mix), which cancels out the negative troughs from destructive interference. Integrated over the whole screen, the integral of Re(Phi_L* Phi_R) dX equals 0, so the integral of P_both dX = integral of P_mix dX = 1.
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -431,7 +416,6 @@ def _(mo):
     mo.md(r"""
     ### QM5.4
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -439,7 +423,6 @@ def _(mo):
     mo.md(r"""
     #### Questions 1 & 2
     """)
-    return
 
 
 @app.cell
@@ -475,10 +458,10 @@ def _(D, X_shift, a, dx, lmbd, np, x):
         #Het eerste zij-maximum rechts van X = 0 (rond lmbd*D/_d)
         _X_estimate = lmbd * D / _d
         _peak_region = (X_shift > 0.5 * _X_estimate) & (X_shift < 1.5 * _X_estimate)
-    
+
         _X_region = X_shift[_peak_region]
         _P_region = _P_both[_peak_region]
-    
+
         _idx_max = np.argmax(_P_region)
         sim_max_4.append(_X_region[_idx_max])
 
@@ -489,15 +472,12 @@ def _(D, X_shift, a, dx, lmbd, np, x):
     for _i in range(len(d_values_4)):
         print(f'{d_values_4[_i]*1e9:.0f} | {sim_max_4[_i]*1e3:.4f} | {theory_max_4[_i]*1e3:.4f}')
 
-    return
-
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     #### Question 3
     """)
-    return
 
 
 @app.cell(hide_code=True)
@@ -509,6 +489,82 @@ def _(mo):
 
     - Why the maxima are slightly shifted: Exactly at X = lambdaD / d, the two sub-waves Phi_L and Phi_R are perfectly in phase, but both sub-waves have already weakened due to single-slit diffraction (so P_mix and the amplitude of Re(Phi_L* Phi_R) slope downward). Slightly closer to the center (X < lambda*D / d), the two sub-waves are nearly in phase while their individual amplitudes are still stronger, shifting the total peak of P_both slightly toward X = 0.
     """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ##Part 3
+    """)
+
+
+@app.cell
+def _(P_both, X_shift, np, plt):
+    #Dit is de makkelijkste manier die ik heb gevonden om met een gegeven distibutie random te genereren
+    rng = np.random.default_rng(seed=42)
+
+    weights = P_both
+    probs= weights/(np.sum(weights))
+    values = X_shift
+    density = probs/(X_shift[1]-X_shift[0])
+
+    rand_50 = rng.choice(values, size=50, p=probs)
+    rand_500 = rng.choice(values, size=500, p=probs)
+    rand_5000 = rng.choice(values, size=5000, p=probs)
+
+    _fig, (_ax1, _ax2, _ax3) = plt.subplots(3,1,sharex=True, figsize=(10,10))
+    _ax1.hist(rand_50,500,density=True,range=(-0.01,0.01),label='Histogram of samples')
+    _ax2.hist(rand_500,500,density=True,range=(-0.01,0.01),label='Histogram of samples')
+    _ax3.hist(rand_5000,500,density=True,range=(-0.01,0.01),label='Histogram of samples')
+    _ax1.set_xlim(-0.002, 0.002)
+    _ax3.set_xlabel('$X$ (m)')
+    _ax1.set_ylabel(r'Probability density')
+    _ax1.plot(rand_50,np.ones(len(rand_50))*1500, 'b+',markersize=3,label='50 samples')
+    _ax2.plot(rand_500,np.ones(len(rand_500))*1500, 'b+',markersize=3,label='500 samples')
+    _ax3.plot(rand_5000,np.ones(len(rand_5000))*1500, 'b+',markersize=3,label='5000 samples')
+    _ax1.plot(X_shift, density, label='P_both(X)')
+    _ax2.plot(X_shift, density, label='P_both(X)')
+    _ax3.plot(X_shift, density, label='P_both(X)')
+    _ax1.legend()
+    _ax2.legend()
+    _ax3.legend()
+    plt.show()
+    return density, rand_5000, rng, values
+
+
+@app.cell
+def _(P_mix, X_shift, density, np, plt, rand_5000, rng, values):
+    weightsmix = P_mix
+    probsmix= weightsmix/(np.sum(weightsmix))
+    densitymix = probsmix/(X_shift[1]-X_shift[0])
+
+    randmix_5000 = rng.choice(values, size=5000, p=probsmix)
+
+    _fig, _ax3 = plt.subplots()
+    _ax3.hist(rand_5000,500,density=True,range=(-0.01,0.01),label='Histogram of samples of Pboth')
+    _ax3.hist(randmix_5000,500,density=True,range=(-0.01,0.01),label='Histogram of samples of Pmix')
+    _ax3.set_xlim(-0.002, 0.002)
+    _ax3.set_xlabel('$X$ (m)')
+    _ax3.plot(rand_5000,np.ones(len(rand_5000))*1500, 'b+',markersize=3,label='5000 samples Pboth')
+    _ax3.plot(randmix_5000,np.ones(len(rand_5000))*1500*0.9, 'b+',markersize=3,label='5000 samples Pmix')
+    _ax3.plot(X_shift, density, label='P_both(X)')
+    _ax3.legend()
+    plt.show()
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The pattern becomes visible only after a number of points, as each individual sample is indistinguishable from pure uniform randomness. Only when aggregating many samples does the pattern appear. The relative noise decreases proportionally to $1/sqrt(N)
+
+    A bin around a dark fringe can still have detections because the bins have a certain non-zero width. In the true probability distribution, the probability of a particle hitting a certain spot is only zero in an infinetessimaly small space (or in the limit infinetly far away). As the bins of the histogram must have an actual width, the probability of a particle hitting a certain bin will never truly be zero. In this case the bins are quite broad and so the likelyhood of striking in a bin containing a dark fringe is relatively high.
+
+    These records do not contain information about which slit each particle went through, as doing that would observe the particle and cause the wave to collapse, resulting in the distribution of Pmix instead of Pboth.
+    """)
+
+
+@app.cell
+def _():
     return
 
 
