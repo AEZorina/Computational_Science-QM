@@ -386,8 +386,6 @@ def _(P_both, P_mix, X_shift, interf, plt):
     _ax.legend()
     plt.show()
 
-    return
-
 
 @app.cell(hide_code=True)
 def _(mo):
@@ -400,7 +398,7 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     1. How opening a second slit can reduce the detection probability at certain positions:
-    - Because the left slit is located at x = -d/2 and the right slit at x = +d/2, the waves Phi_L(X) and Phi_R(X) arrive at the screen with a path-length difference, which causes a phase difference = 2*pi*d*X / (lambdaD).
+    - Because the left slit is located at x = -d/2 and the right slit at x = +d/2, the waves Phi_L(X) and Phi_R(X) arrive at the screen with a path-length difference, which causes a phase difference $= 2*\pi*d*X / (\lambda D)$.
     - At positions X where the two waves arrive out of phase (phase difference = pi, 3pi, ...), the interference term Re(Phi_L* Phi_R) becomes negative (destructive interference). Therefore, P_both = P_mix + Re(Phi_L* Phi_R) becomes smaller than P_mix, and drops to zero at the dark fringes.
 
     2. Why the 50/50 mixture (P_mix) is different:
@@ -498,6 +496,13 @@ def _(mo):
     """)
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    QM5.5
+    """)
+
+
 @app.cell
 def _(P_both, X_shift, np, plt):
     #Dit is de makkelijkste manier die ik heb gevonden om met een gegeven distibutie random te genereren
@@ -555,11 +560,34 @@ def _(P_mix, X_shift, density, np, plt, rand_5000, rng, values):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The pattern becomes visible only after a number of points, as each individual sample is indistinguishable from pure uniform randomness. Only when aggregating many samples does the pattern appear. The relative noise decreases proportionally to $1/sqrt(N)
+    The pattern becomes visible only after a number of points, as each individual sample is indistinguishable from pure uniform randomness. Only when aggregating many samples does the pattern appear. The relative noise decreases proportionally to $1/sqrt(N)$
 
     A bin around a dark fringe can still have detections because the bins have a certain non-zero width. In the true probability distribution, the probability of a particle hitting a certain spot is only zero in an infinetessimaly small space (or in the limit infinetly far away). As the bins of the histogram must have an actual width, the probability of a particle hitting a certain bin will never truly be zero. In this case the bins are quite broad and so the likelyhood of striking in a bin containing a dark fringe is relatively high.
 
     These records do not contain information about which slit each particle went through, as doing that would observe the particle and cause the wave to collapse, resulting in the distribution of Pmix instead of Pboth.
+    """)
+
+
+@app.cell
+def _():
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ##Part 4
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    QM5.6
+
+    1. The density just behind the mask is $|\psi_\phi|^2 = |\psi_L + e^{i\phi}\psi_R|^2 /2 = (|\psi_L|^2 + |\psi_R|^2)/2 + Re(\psi_L^*\psi_Re^{i\phi})$.Since the left and right slit don't overlap, just behind the mask the cross term with the phase term is zero. This means that the density stays constent just behind the mask.
+
+    On the screen however, waves from both slits interfere at a point X, so the cross term is not zero anymore. At 0, $\pi/2$ and $\pi$ the phase factor is equal to 1, $i$ and -1 respectively.
     """)
 
 
