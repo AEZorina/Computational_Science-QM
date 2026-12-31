@@ -502,12 +502,12 @@
     },
     {
       "id": "auCu",
-      "code_hash": "b626926dc52b208bd200ede798cdc7d4",
+      "code_hash": "1ca1d9ad2b5527fab3499cd38b88ad2e",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">QM5.6</span>\n<ol>\n<li>The density just behind the mask is <marimo-tex class=\"arithmatex\">||(|\\psi_\\phi|^2 = |\\psi_L + e^{i\\phi}\\psi_R|^2 /2 = (|\\psi_L|^2 + |\\psi_R|^2)/2 + Re(\\psi_L^*\\psi_Re^{i\\phi})||)</marimo-tex>.Since the left and right slit don't overlap, just behind the mask the cross term with the phase term is zero. This means that the density stays constent just behind the mask.</li>\n</ol>\n<span class=\"paragraph\">On the screen however, waves from both slits interfere at a point X, so the cross term is not zero anymore. At 0, <marimo-tex class=\"arithmatex\">||(\\pi/2||)</marimo-tex> and <marimo-tex class=\"arithmatex\">||(\\pi||)</marimo-tex> the phase factor is equal to 1, <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex> and -1 respectively. </span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">QM5.6</span>\n<ol>\n<li>The density just behind the mask is <marimo-tex class=\"arithmatex\">||(|\\psi_\\phi|^2 = |\\psi_L + e^{i\\phi}\\psi_R|^2 /2 = (|\\psi_L|^2 + |\\psi_R|^2)/2 + Re(\\psi_L^*\\psi_Re^{i\\phi})||)</marimo-tex>.Since the left and right slit don't overlap, just behind the mask the cross term with the phase term is zero. This means that the density just behind the mask stays the same for every <marimo-tex class=\"arithmatex\">||(\\phi||)</marimo-tex>.</li>\n</ol>\n<span class=\"paragraph\">On the screen however, waves from both slits interfere at a point X, so the cross term is not zero anymore, which means the interference pattern will change. At 0, <marimo-tex class=\"arithmatex\">||(\\pi/2||)</marimo-tex> and <marimo-tex class=\"arithmatex\">||(\\pi||)</marimo-tex> the phase factor is equal to 1, <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex> and -1 respectively. </span></span>"
           }
         }
       ],

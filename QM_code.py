@@ -585,9 +585,9 @@ def _(mo):
     mo.md(r"""
     QM5.6
 
-    1. The density just behind the mask is $|\psi_\phi|^2 = |\psi_L + e^{i\phi}\psi_R|^2 /2 = (|\psi_L|^2 + |\psi_R|^2)/2 + Re(\psi_L^*\psi_Re^{i\phi})$.Since the left and right slit don't overlap, just behind the mask the cross term with the phase term is zero. This means that the density stays constent just behind the mask.
+    1. The density just behind the mask is $|\psi_\phi|^2 = |\psi_L + e^{i\phi}\psi_R|^2 /2 = (|\psi_L|^2 + |\psi_R|^2)/2 + Re(\psi_L^*\psi_Re^{i\phi})$.Since the left and right slit don't overlap, just behind the mask the cross term with the phase term is zero. This means that the density just behind the mask stays the same for every $\phi$.
 
-    On the screen however, waves from both slits interfere at a point X, so the cross term is not zero anymore. At 0, $\pi/2$ and $\pi$ the phase factor is equal to 1, $i$ and -1 respectively.
+    On the screen however, waves from both slits interfere at a point X, so the cross term is not zero anymore, which means the interference pattern will change. At 0, $\pi/2$ and $\pi$ the phase factor is equal to 1, $i$ and -1 respectively.
     """)
 
 
