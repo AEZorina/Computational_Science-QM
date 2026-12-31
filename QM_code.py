@@ -306,7 +306,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Part2
+    ## Part 2
     """)
 
 
@@ -590,7 +590,8 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    1. **Just behind the mask**
+    ####Question 1
+    **Just behind the mask**
     The density just behind the mask is $|\psi_\phi|^2 = |\psi_L + e^{i\phi}\psi_R|^2 /2 = (|\psi_L|^2 + |\psi_R|^2)/2 + Re(\psi_L^*\psi_Re^{i\phi})$. Since the left and right slit don't overlap, just behind the mask the cross term with the phase term is zero. This means that the density just behind the mask stays the same for every $\phi$.
 
     **The screen pattern**
@@ -614,6 +615,25 @@ def _(mo):
     $$P_0(0) = 2\,|\Phi_0(0)|^2, \qquad P_{\pi/2}(0) = |\Phi_0(0)|^2, \qquad P_{\pi}(0) = 0$$
     So the brightness at X=0 decreases from $\phi = 0$ to $\phi = \pi$, as the central maximum moves to the right. From $\phi = \pi$ to $\phi = 2\pi$ it will increase again as the neighbouring maximum to the left moves towards the centre and at $\phi = 2\pi$ the original brightness is restored.
     """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ####Question 2
+    """)
+
+
+@app.cell
+def _():
+    #setup: double slit with a transparent sheet in fron of the right slit
+
+    #computing density just behind the mask at phi = 0, pi/2, pi
+
+    #computing density at the screen
+
+    #plotting the results, each density with its own appropriate axes.
+    return
 
 
 if __name__ == "__main__":

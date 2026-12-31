@@ -140,12 +140,12 @@
     },
     {
       "id": "iLit",
-      "code_hash": "3220bf30efdf1c447a4f126ec69fb9c4",
+      "code_hash": "fa918e69289e68aa9033469080a9f644",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"part2\">Part2</h2></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"part-2\">Part 2</h2></span>"
           }
         }
       ],
@@ -377,15 +377,34 @@
     },
     {
       "id": "XbqN",
-      "code_hash": "1a62d5e92a6cf53173393b2055b3af4f",
+      "code_hash": "c335c6121848de741b1bb1e1333deb09",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><ol>\n<li><strong>Just behind the mask</strong>\nThe density just behind the mask is <marimo-tex class=\"arithmatex\">||(|\\psi_\\phi|^2 = |\\psi_L + e^{i\\phi}\\psi_R|^2 /2 = (|\\psi_L|^2 + |\\psi_R|^2)/2 + Re(\\psi_L^*\\psi_Re^{i\\phi})||)</marimo-tex>. Since the left and right slit don't overlap, just behind the mask the cross term with the phase term is zero. This means that the density just behind the mask stays the same for every <marimo-tex class=\"arithmatex\">||(\\phi||)</marimo-tex>.</li>\n</ol>\n<span class=\"paragraph\"><strong>The screen pattern</strong>\nOn the screen, however, waves from both slits interfere at a point <marimo-tex class=\"arithmatex\">||(X||)</marimo-tex>, so the cross term is no longer zero, and the interference pattern depends on <marimo-tex class=\"arithmatex\">||(\\phi||)</marimo-tex>. The setup is modelled by two identical single slits displaced by <marimo-tex class=\"arithmatex\">||(\\mp d/2||)</marimo-tex>, which introduces position-dependent phase factors at the screen, and an additional transparent sheet in front of the right slit:</span>\n<marimo-tex class=\"arithmatex\">||[\\Phi_L(X) = \\Phi_0(X)\\, e^{+\\pi i X d/(\\lambda D)}||]</marimo-tex><marimo-tex class=\"arithmatex\">||[\\Phi_R(X) = \\Phi_0(X)\\, e^{-\\pi i X d/(\\lambda D)}\\, e^{i\\phi}||]</marimo-tex><span class=\"paragraph\">Here <marimo-tex class=\"arithmatex\">||(\\Phi_0||)</marimo-tex> is the screen amplitude of a single slit centred at <marimo-tex class=\"arithmatex\">||(x=0||)</marimo-tex>. Working out the square gives</span>\n<marimo-tex class=\"arithmatex\">||[P_\\phi(X) = \\frac{|\\Phi_L + \\Phi_R|^2}{2} = |\\Phi_0(X)|^2 \\left[ 1 + \\cos\\left( \\frac{2\\pi X d}{\\lambda D} - \\phi \\right) \\right]||]</marimo-tex><span class=\"paragraph\">Due to the cosine term the fringe pattern moves to the right with increasing <marimo-tex class=\"arithmatex\">||(\\phi||)</marimo-tex> but looks identical to the original double slit pattern when <marimo-tex class=\"arithmatex\">||(\\phi = k\\cdot2\\pi||)</marimo-tex>  .\nAt the centre of the screen, <marimo-tex class=\"arithmatex\">||(X = 0||)</marimo-tex>, the density is</span>\n<marimo-tex class=\"arithmatex\">||[P_\\phi(0) = |\\Phi_0(0)|^2 \\left( 1 + \\cos\\phi \\right)||]</marimo-tex><span class=\"paragraph\">For <marimo-tex class=\"arithmatex\">||(\\phi = 0, \\pi/2, \\pi||)</marimo-tex> this gives</span>\n<marimo-tex class=\"arithmatex\">||[P_0(0) = 2\\,|\\Phi_0(0)|^2, \\qquad P_{\\pi/2}(0) = |\\Phi_0(0)|^2, \\qquad P_{\\pi}(0) = 0||]</marimo-tex><span class=\"paragraph\">So the brightness at X=0 decreases from <marimo-tex class=\"arithmatex\">||(\\phi = 0||)</marimo-tex> to <marimo-tex class=\"arithmatex\">||(\\phi = \\pi||)</marimo-tex>, as the central maximum moves to the right. From <marimo-tex class=\"arithmatex\">||(\\phi = \\pi||)</marimo-tex> to <marimo-tex class=\"arithmatex\">||(\\phi = 2\\pi||)</marimo-tex> it will increase again as the neighbouring maximum to the left moves towards the centre and at <marimo-tex class=\"arithmatex\">||(\\phi = 2\\pi||)</marimo-tex> the original brightness is restored.</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"question-1\">Question 1</h4>\n<span class=\"paragraph\"><strong>Just behind the mask</strong>\nThe density just behind the mask is <marimo-tex class=\"arithmatex\">||(|\\psi_\\phi|^2 = |\\psi_L + e^{i\\phi}\\psi_R|^2 /2 = (|\\psi_L|^2 + |\\psi_R|^2)/2 + Re(\\psi_L^*\\psi_Re^{i\\phi})||)</marimo-tex>. Since the left and right slit don't overlap, just behind the mask the cross term with the phase term is zero. This means that the density just behind the mask stays the same for every <marimo-tex class=\"arithmatex\">||(\\phi||)</marimo-tex>.</span>\n<span class=\"paragraph\"><strong>The screen pattern</strong>\nOn the screen, however, waves from both slits interfere at a point <marimo-tex class=\"arithmatex\">||(X||)</marimo-tex>, so the cross term is no longer zero, and the interference pattern depends on <marimo-tex class=\"arithmatex\">||(\\phi||)</marimo-tex>. The setup is modelled by two identical single slits displaced by <marimo-tex class=\"arithmatex\">||(\\mp d/2||)</marimo-tex>, which introduces position-dependent phase factors at the screen, and an additional transparent sheet in front of the right slit:</span>\n<marimo-tex class=\"arithmatex\">||[\\Phi_L(X) = \\Phi_0(X)\\, e^{+\\pi i X d/(\\lambda D)}||]</marimo-tex><marimo-tex class=\"arithmatex\">||[\\Phi_R(X) = \\Phi_0(X)\\, e^{-\\pi i X d/(\\lambda D)}\\, e^{i\\phi}||]</marimo-tex><span class=\"paragraph\">Here <marimo-tex class=\"arithmatex\">||(\\Phi_0||)</marimo-tex> is the screen amplitude of a single slit centred at <marimo-tex class=\"arithmatex\">||(x=0||)</marimo-tex>. Working out the square gives</span>\n<marimo-tex class=\"arithmatex\">||[P_\\phi(X) = \\frac{|\\Phi_L + \\Phi_R|^2}{2} = |\\Phi_0(X)|^2 \\left[ 1 + \\cos\\left( \\frac{2\\pi X d}{\\lambda D} - \\phi \\right) \\right]||]</marimo-tex><span class=\"paragraph\">Due to the cosine term the fringe pattern moves to the right with increasing <marimo-tex class=\"arithmatex\">||(\\phi||)</marimo-tex> but looks identical to the original double slit pattern when <marimo-tex class=\"arithmatex\">||(\\phi = k\\cdot2\\pi||)</marimo-tex>  .\nAt the centre of the screen, <marimo-tex class=\"arithmatex\">||(X = 0||)</marimo-tex>, the density is</span>\n<marimo-tex class=\"arithmatex\">||[P_\\phi(0) = |\\Phi_0(0)|^2 \\left( 1 + \\cos\\phi \\right)||]</marimo-tex><span class=\"paragraph\">For <marimo-tex class=\"arithmatex\">||(\\phi = 0, \\pi/2, \\pi||)</marimo-tex> this gives</span>\n<marimo-tex class=\"arithmatex\">||[P_0(0) = 2\\,|\\Phi_0(0)|^2, \\qquad P_{\\pi/2}(0) = |\\Phi_0(0)|^2, \\qquad P_{\\pi}(0) = 0||]</marimo-tex><span class=\"paragraph\">So the brightness at X=0 decreases from <marimo-tex class=\"arithmatex\">||(\\phi = 0||)</marimo-tex> to <marimo-tex class=\"arithmatex\">||(\\phi = \\pi||)</marimo-tex>, as the central maximum moves to the right. From <marimo-tex class=\"arithmatex\">||(\\phi = \\pi||)</marimo-tex> to <marimo-tex class=\"arithmatex\">||(\\phi = 2\\pi||)</marimo-tex> it will increase again as the neighbouring maximum to the left moves towards the centre and at <marimo-tex class=\"arithmatex\">||(\\phi = 2\\pi||)</marimo-tex> the original brightness is restored.</span></span>"
           }
         }
       ],
+      "console": []
+    },
+    {
+      "id": "YNxI",
+      "code_hash": "de6eac32d51bb3d4a4df542ca3790be2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h4 id=\"question-2\">Question 2</h4></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ExcB",
+      "code_hash": null,
+      "outputs": [],
       "console": []
     }
   ]
