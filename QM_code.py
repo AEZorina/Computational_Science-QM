@@ -499,7 +499,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    QM5.5
+    ###QM5.5
     """)
 
 
@@ -583,17 +583,37 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    QM5.6
-
-    1. The density just behind the mask is $|\psi_\phi|^2 = |\psi_L + e^{i\phi}\psi_R|^2 /2 = (|\psi_L|^2 + |\psi_R|^2)/2 + Re(\psi_L^*\psi_Re^{i\phi})$.Since the left and right slit don't overlap, just behind the mask the cross term with the phase term is zero. This means that the density just behind the mask stays the same for every $\phi$.
-
-    On the screen however, waves from both slits interfere at a point X, so the cross term is not zero anymore, which means the interference pattern will change. At 0, $\pi/2$ and $\pi$ the phase factor is equal to 1, $i$ and -1 respectively.
+    ###QM5.6
     """)
 
 
-@app.cell
-def _():
-    return
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    1. **Just behind the mask**
+    The density just behind the mask is $|\psi_\phi|^2 = |\psi_L + e^{i\phi}\psi_R|^2 /2 = (|\psi_L|^2 + |\psi_R|^2)/2 + Re(\psi_L^*\psi_Re^{i\phi})$. Since the left and right slit don't overlap, just behind the mask the cross term with the phase term is zero. This means that the density just behind the mask stays the same for every $\phi$.
+
+    **The screen pattern**
+    On the screen, however, waves from both slits interfere at a point $X$, so the cross term is no longer zero, and the interference pattern depends on $\phi$. The setup is modelled by two identical single slits displaced by $\mp d/2$, which introduces position-dependent phase factors at the screen, and an additional transparent sheet in front of the right slit:
+
+    $$\Phi_L(X) = \Phi_0(X)\, e^{+\pi i X d/(\lambda D)}$$
+
+    $$\Phi_R(X) = \Phi_0(X)\, e^{-\pi i X d/(\lambda D)}\, e^{i\phi}$$
+
+    Here $\Phi_0$ is the screen amplitude of a single slit centred at $x=0$. Working out the square gives
+
+    $$P_\phi(X) = \frac{|\Phi_L + \Phi_R|^2}{2} = |\Phi_0(X)|^2 \left[ 1 + \cos\left( \frac{2\pi X d}{\lambda D} - \phi \right) \right]$$
+
+    Due to the cosine term the fringe pattern moves to the right with increasing $\phi$ but looks identical to the original double slit pattern when $\phi = k\cdot2\pi$  .
+    At the centre of the screen, $X = 0$, the density is
+
+    $$P_\phi(0) = |\Phi_0(0)|^2 \left( 1 + \cos\phi \right)$$
+
+    For $\phi = 0, \pi/2, \pi$ this gives
+
+    $$P_0(0) = 2\,|\Phi_0(0)|^2, \qquad P_{\pi/2}(0) = |\Phi_0(0)|^2, \qquad P_{\pi}(0) = 0$$
+    So the brightness at X=0 decreases from $\phi = 0$ to $\phi = \pi$, as the central maximum moves to the right. From $\phi = \pi$ to $\phi = 2\pi$ it will increase again as the neighbouring maximum to the left moves towards the centre and at $\phi = 2\pi$ the original brightness is restored.
+    """)
 
 
 if __name__ == "__main__":
