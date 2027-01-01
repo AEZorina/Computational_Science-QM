@@ -637,43 +637,92 @@ def _(D, a, d, dx, lmbd, np, plt, x):
     _psi_R = _A_R / np.sqrt(np.sum(np.abs(_A_R)**2) * dx)
 
     #total wave function
-    def psi_phi(phi):
+    def calc_psi_phi(phi):
         return (_psi_L + np.exp(1j*phi)*_psi_R) / np.sqrt(2)
     
     #computing densities for phi = 0, pi/2, pi
     _fig,_ax = plt.subplots(1,2)
     _dx = x[1]-x[0]
 
-    for phi in [0,np.pi/2,np.pi]:           
-        P_behindmask = np.abs(psi_phi(phi))**2 #prob. density just behind mask
+    for _phi in [0,np.pi/2,np.pi]:           
+        P_behindmask = np.abs(calc_psi_phi(_phi))**2 #prob. density just behind mask
     
-        Phi = _dx *1/np.sqrt(lmbd*D) * np.fft.fft(psi_phi(phi)) #applying Fourier transform 
+        Phi = _dx *1/np.sqrt(lmbd*D) * np.fft.fft(calc_psi_phi(_phi)) #applying Fourier transform 
         Phi = np.fft.fftshift(Phi)
     
         P_screen = np.abs(Phi)**2 #prob. density at the screen
-        _X = np.fft.fftfreq(len(psi_phi(phi)),d=dx) * lmbd * D
+        _X = np.fft.fftfreq(len(calc_psi_phi(_phi)),d=dx) * lmbd * D
         _X =np.fft.fftshift(_X)
 
         #plotting the results, each density with its own appropriate axes.
-        _ax[0].plot(x,P_behindmask,".")
-        _ax[0].set_ylabel("P_mask")
-    
-        _ax[0].set_xlabel("x (mm)") #check unit!!!
-    
-        _ax[1].plot(_X,P_screen,".")
-        _ax[1].set_ylabel("P_screen")
-        _ax[1].set_xlabel("X (m)") #check unit!!!
+        _ax[0].plot(x*1e9,P_behindmask*1e-9,".",label=rf"{_phi/np.pi} $\pi$")
+        _ax[1].plot(_X*1e3,P_screen*1e-3,".",label=rf"{_phi/np.pi} $\pi$")
 
+    _ax[0].set_ylabel(r"$P_{mask}$ (nm$^{-1}$)")
+    _ax[0].set_xlabel("x (nm)") #check unit!!!
+    _ax[1].set_ylabel(r"$P_{screen}$ (mm$^{-1}$)")
+    _ax[1].set_xlabel("X (mm)") #check unit!!!
 
-    _dX = _X[1]-_X[0]
+    _ax[0].set_xlim(-400,400)
+    _ax[1].set_xlim(-1,1)
+    _ax[0].legend()
+    _ax[1].legend()
     plt.tight_layout()
     plt.show()
 
     #checking that the probabilities integrate to 1
+    _dX = _X[1]-_X[0]
+
     print(f"P_mask integrated is {np.sum(P_behindmask*_dx)}")
     print(f"P_screen integrated is {np.sum(P_screen*_dX)}")
 
-    return
+    return (calc_psi_phi,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    According to the left plot, the probability density just behind the mask is indeed constant for each $\phi$. In the right plot (which is zoomed in) corresponding to the probability density at the screen, we see that the peaks indeed shift to the right with increasing phase angle.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ####Question 3
+    """)
+
+
+@app.cell
+def _(D, calc_psi_phi, dx, lmbd, np, plt):
+    # array for the phase angle phi
+    phi = np.linspace(0,2*np.pi,500)    #shape (500,)
+
+    psi_phi = calc_psi_phi(phi[:,None])    #input (500,1) converted to (500,N), which allows to calculate psi_phi for all phase angles at                                           once.
+    #at X=0, f =0, thus we simply calculate psi_0 for all phase angles
+    Psi_phi = 1/np.sqrt(lmbd*D) * (np.sum(psi_phi*dx,axis=1))    #wave amplitude at the screen at X=0, axis=1 makes it run over the                                                                     function only, keeping the phi index correct
+    P0_phi = np.abs(Psi_phi)**2                           #probability density at the screen at X=0
+
+    #plotting the results
+    _fig,_ax = plt.subplots()
+    _ax.plot(phi,P0_phi,".")
+    _ax.set_xticks([0, 0.5*np.pi, np.pi, 1.5*np.pi, 2*np.pi], ["0", r"$\pi/2$", r"$\pi$", r"$3\pi/2$", r"$2\pi$"])
+    _ax.set_xlabel(r"$\phi$ (rad)")
+    _ax.set_ylabel(r"$P_{\phi}(0)$ ($m^{-1}$)")
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The predictions are consistent with this plot, since at $\phi = \pi/2$ the probability density is half of the value at $\phi=0$ and is zero at $\phi=\pi$.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ####Question 4
+    """)
 
 
 if __name__ == "__main__":
