@@ -368,7 +368,7 @@ def _(D, a, d, dX, dx, lmbd, np, x):
     _P_dubbel = np.abs(_Phi_dubbel)**2
 
     print("Max verschil met directe 2-spleten FFT:", np.max(np.abs(P_both - _P_dubbel)))
-    return P_both, P_mix, interf
+    return P_both, P_mix, Phi_L, interf
 
 
 @app.cell
@@ -709,12 +709,13 @@ def _(D, calc_psi_phi, dx, lmbd, np, plt):
     _ax.set_xticks([0, 0.5*np.pi, np.pi, 1.5*np.pi, 2*np.pi], ["0", r"$\pi/2$", r"$\pi$", r"$3\pi/2$", r"$2\pi$"])
     _ax.set_xlabel(r"$\phi$ (rad)")
     _ax.set_ylabel(r"$P_{\phi}(0)$ ($m^{-1}$)")
+    return P0_phi, phi
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    The predictions are consistent with this plot, since at $\phi = \pi/2$ the probability density is half of the value at $\phi=0$ and is zero at $\phi=\pi$.
+    The predictions are consistent with this plot, since at $\phi = \pi/2$ the probability density is half of the value at $\phi=0$ and is zero at $\phi=\pi$, and the graph falls before $\pi$ and rises again after and reaches its original value at $2\pi$.
     """)
 
 
@@ -722,6 +723,49 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ####Question 4
+
+    At X_0, the paths from the two slits are equal in length, thus $\Phi_L(0)= \Phi_R(0)$.  
+    $$P_{\phi}(0) = |\Phi_l(0) + e^{i\phi}\Phi_R(0)|^2 /2 = |\Phi_L(0)(1+e^{i\phi})|^2 /2 = |\Phi_L(0)|^2 |1+e^{i\phi}|^2 /2 =$$
+    Using the identity $\cos(2x) = 2\cos(x)^2 -1$ with $x=\phi/2$ this becomes
+    $$=|\Phi_L(0)|^2 (2+2\cos(\phi))/2 = |\Phi_L(0)|^2 4\cos(\phi/2)^2 /2 = 2|\Phi_L(0)|^2 \cos(\phi/2)^2$$
+    """)
+
+
+@app.cell
+def _(P0_phi, Phi_L, X_shift, np, phi, plt):
+    #to compare this result to the graph above, I use Phi_L(X) which was calculated in part 2 and use the index corresponding to X=0
+    index_0 = np.argmin(np.abs(X_shift))
+    print(X_shift[index_0]) #small check
+
+    Phi0_L = Phi_L[index_0]
+    analytic_P0_phi = 2*np.abs(Phi0_L)**2*np.cos(phi/2)**2
+
+    #plotting the two graphs
+    _fig,_ax = plt.subplots()
+    _ax.plot(phi,analytic_P0_phi,".",label=r"analytic")
+    _ax.plot(phi,P0_phi,".",label="simulated")
+
+    #setting the x axis to show ticks in terms of pi
+    _ax.set_xticks([0, 0.5*np.pi, np.pi, 1.5*np.pi, 2*np.pi], ["0", r"$\pi/2$", r"$\pi$", r"$3\pi/2$", r"$2\pi$"])
+    _ax.set_xlabel(r"$\phi$ (rad)")
+    _ax.set_ylabel(r"$P_{\phi}(0)$ ($m^{-1}$)")
+    plt.legend()
+    plt.show()
+
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The two graphs overlap, which shows the simulation is in accordance with the predictions.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ####
     """)
 
 
