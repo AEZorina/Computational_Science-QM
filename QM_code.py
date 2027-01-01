@@ -655,8 +655,8 @@ def _(D, a, d, dx, lmbd, np, plt, x):
         _X =np.fft.fftshift(_X)
 
         #plotting the results, each density with its own appropriate axes.
-        _ax[0].plot(x*1e9,P_behindmask*1e-9,".",label=rf"{_phi/np.pi} $\pi$")
-        _ax[1].plot(_X*1e3,P_screen*1e-3,".",label=rf"{_phi/np.pi} $\pi$")
+        _ax[0].plot(x*1e9,P_behindmask*1e-9,"o",label=rf"{_phi/np.pi} $\pi$")
+        _ax[1].plot(_X*1e3,P_screen*1e-3,"o",label=rf"{_phi/np.pi} $\pi$")
 
     _ax[0].set_ylabel(r"$P_{mask}$ (nm$^{-1}$)")
     _ax[0].set_xlabel("x (nm)") #check unit!!!
@@ -682,7 +682,7 @@ def _(D, a, d, dx, lmbd, np, plt, x):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    According to the left plot, the probability density just behind the mask is indeed constant for each $\phi$. In the right plot (which is zoomed in) corresponding to the probability density at the screen, we see that the peaks indeed shift to the right with increasing phase angle.
+    According to the left plot, the probability density just behind the mask is indeed constant for each $\phi$ and has a nonzero value only at the slit positions. In the right plot (which is zoomed in) corresponding to the probability density at the screen, we see that the peaks indeed shift to the right with increasing phase angle.
     """)
 
 
@@ -698,7 +698,7 @@ def _(D, calc_psi_phi, dx, lmbd, np, plt):
     # array for the phase angle phi
     phi = np.linspace(0,2*np.pi,500)    #shape (500,)
 
-    psi_phi = calc_psi_phi(phi[:,None])    #input (500,1) converted to (500,N), which allows to calculate psi_phi for all phase angles at                                           once.
+    psi_phi = calc_psi_phi(phi[:,None])    #input (500,1) converted to (500,N), which allows to calculate psi_phi for all phase angles at                                           once. Without the [:,None] indexing, it gives shape broadcasting error.
     #at X=0, f =0, thus we simply calculate psi_0 for all phase angles
     Psi_phi = 1/np.sqrt(lmbd*D) * (np.sum(psi_phi*dx,axis=1))    #wave amplitude at the screen at X=0, axis=1 makes it run over the                                                                     function only, keeping the phi index correct
     P0_phi = np.abs(Psi_phi)**2                           #probability density at the screen at X=0
@@ -735,7 +735,7 @@ def _(mo):
 def _(P0_phi, Phi_L, X_shift, np, phi, plt):
     #to compare this result to the graph above, I use Phi_L(X) which was calculated in part 2 and use the index corresponding to X=0
     index_0 = np.argmin(np.abs(X_shift))
-    print(X_shift[index_0]) #small check
+    print(X_shift[index_0]) #small check - this should print 0
 
     Phi0_L = Phi_L[index_0]
     analytic_P0_phi = 2*np.abs(Phi0_L)**2*np.cos(phi/2)**2
@@ -765,7 +765,52 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ####
+    ####Question 5
+    """)
+
+
+@app.cell
+def _(D, X_shift, calc_psi_phi, dx, lmbd, np, plt, x):
+    #multiplying the whole slit wavefunction by a global phase, and using a fixed value for phi to compare the two results
+    chi = np.pi/4 #arbitrary global phase angle which is nonzero and not multiple of 2pi
+
+    #wave function with fixed phi value
+    psi_fixed = calc_psi_phi(np.pi/2)     #behind the mask
+    Psi_fixed = np.fft.fftshift(np.fft.fft(psi_fixed) * dx/np.sqrt(lmbd*D)) #at the screen
+                            
+    #prob density just behind the mask with the global phase
+    psi_phi_global = np.exp(1j*chi)*psi_fixed #indexing with None to prevent shape broadcasting error
+    Pmask_global_phi = np.abs(psi_phi_global)**2
+
+    #prob density at the screen with the global phase
+    Psi_phi_global = np.fft.fft(psi_phi_global)*dx / np.sqrt(lmbd*D)
+    Psi_phi_global = np.fft.fftshift(Psi_phi_global)
+
+    Pscreen_global_phi = np.abs(Psi_phi_global)**2
+
+    #plotting results
+    _fig,_ax = plt.subplots(1,2)
+    _ax[0].plot(x*1e9,np.abs(psi_fixed)**2 * 1e-9,"-", label=" without global phase")
+    _ax[0].plot(x*1e9,Pmask_global_phi*1e-9,"--",label="with global phase")
+    _ax[0].set_xlabel("x (nm)")
+    _ax[0].set_ylabel(r"$P_{\pi/2}$ behind mask (nm$^{-1}$)")
+    _ax[0].set_xlim(-400,400)
+    _ax[0].legend()
+
+    _ax[1].plot(X_shift*1e3,np.abs(Psi_fixed)**2 * 1e-3,"-",label="without global phase")
+    _ax[1].plot(X_shift*1e3,Pscreen_global_phi * 1e-3,"--",label="with global phase")
+    _ax[1].set_xlabel("X (mm)")
+    _ax[1].set_ylabel(r"$P_{\pi/2}$ at screen (mm$^{-1}$)")    
+    _ax[1].set_xlim(-5,5)
+    _ax[1].legend()
+    plt.tight_layout()
+    plt.show()
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The densities with and without a global phase factor overlap, so the global phase factor $\chi$ has no effect on the resulting diffraction pattern.
     """)
 
 
