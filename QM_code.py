@@ -775,7 +775,7 @@ def _(D, X_shift, calc_psi_phi, dx, lmbd, np, plt, x):
     chi = np.pi/4 #arbitrary global phase angle which is nonzero and not multiple of 2pi
 
     #wave function with fixed phi value
-    psi_fixed = calc_psi_phi(np.pi/2)     #behind the mask
+    psi_fixed = calc_psi_phi(np.pi)     #behind the mask
     Psi_fixed = np.fft.fftshift(np.fft.fft(psi_fixed) * dx/np.sqrt(lmbd*D)) #at the screen
                             
     #prob density just behind the mask with the global phase
@@ -793,15 +793,15 @@ def _(D, X_shift, calc_psi_phi, dx, lmbd, np, plt, x):
     _ax[0].plot(x*1e9,np.abs(psi_fixed)**2 * 1e-9,"-", label=" without global phase")
     _ax[0].plot(x*1e9,Pmask_global_phi*1e-9,"--",label="with global phase")
     _ax[0].set_xlabel("x (nm)")
-    _ax[0].set_ylabel(r"$P_{\pi/2}$ behind mask (nm$^{-1}$)")
+    _ax[0].set_ylabel(r"$P_{\pi}$ behind mask (nm$^{-1}$)")
     _ax[0].set_xlim(-400,400)
     _ax[0].legend()
 
     _ax[1].plot(X_shift*1e3,np.abs(Psi_fixed)**2 * 1e-3,"-",label="without global phase")
     _ax[1].plot(X_shift*1e3,Pscreen_global_phi * 1e-3,"--",label="with global phase")
     _ax[1].set_xlabel("X (mm)")
-    _ax[1].set_ylabel(r"$P_{\pi/2}$ at screen (mm$^{-1}$)")    
-    _ax[1].set_xlim(-5,5)
+    _ax[1].set_ylabel(r"$P_{\pi}$ at screen (mm$^{-1}$)")    
+    _ax[1].set_xlim(-2,2)
     _ax[1].legend()
     plt.tight_layout()
     plt.show()
@@ -811,6 +811,23 @@ def _(D, X_shift, calc_psi_phi, dx, lmbd, np, plt, x):
 def _(mo):
     mo.md(r"""
     The densities with and without a global phase factor overlap, so the global phase factor $\chi$ has no effect on the resulting diffraction pattern.
+    """)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ####Question 6
+    The density just behind the mask loses the relative phase between the two slits, because it is constant for all $\phi$. On the screen the two waves overlap, and their relative phase determines whether they interfere destructively or constructively.
+
+    **Dark Centre**
+    At X=0, the path lengths from both slits are equal, thus $\Phi_L(0) = \Phi_R(0)$ and only the relative phase $\phi$ determines how they interfere. At an odd multiple of $\pi$ the wave amplitudes cancel, causing a dark centre.
+
+    **The Unchanged Envelope**
+    The envelope $|\Phi_0(X)|^2$ is the diffraction pattern of a single slit, and depens only on its width $a$. The transparent plate in front of the right slit does not alter $a$. The introduced phase e$^{i\phi}$ only shifts the envelope to the side.
+
+    **Global Phase**
+    The global phase e$^{i\chi}$ multiplies both wavefunctions equally, so their relative phase and every density is unchanged.
     """)
 
 
