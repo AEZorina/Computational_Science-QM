@@ -625,14 +625,54 @@ def _(mo):
 
 
 @app.cell
-def _():
+def _(D, a, d, dx, lmbd, np, plt, x):
     #setup: double slit with a transparent sheet in fron of the right slit
 
-    #computing density just behind the mask at phi = 0, pi/2, pi
+    #left split (copied from part 2)
+    _A_L = ((x >= -d/2 - a/2) & (x < -d/2 + a/2))
+    _psi_L = _A_L / np.sqrt(np.sum(np.abs(_A_L)**2) * dx)
 
-    #computing density at the screen
+    #right split (copied from part 2)
+    _A_R = ((x >= +d/2 - a/2) & (x < +d/2 + a/2))
+    _psi_R = _A_R / np.sqrt(np.sum(np.abs(_A_R)**2) * dx)
 
-    #plotting the results, each density with its own appropriate axes.
+    #total wave function
+    def psi_phi(phi):
+        return (_psi_L + np.exp(1j*phi)*_psi_R) / np.sqrt(2)
+    
+    #computing densities for phi = 0, pi/2, pi
+    _fig,_ax = plt.subplots(1,2)
+    _dx = x[1]-x[0]
+
+    for phi in [0,np.pi/2,np.pi]:           
+        P_behindmask = np.abs(psi_phi(phi))**2 #prob. density just behind mask
+    
+        Phi = _dx *1/np.sqrt(lmbd*D) * np.fft.fft(psi_phi(phi)) #applying Fourier transform 
+        Phi = np.fft.fftshift(Phi)
+    
+        P_screen = np.abs(Phi)**2 #prob. density at the screen
+        _X = np.fft.fftfreq(len(psi_phi(phi)),d=dx) * lmbd * D
+        _X =np.fft.fftshift(_X)
+
+        #plotting the results, each density with its own appropriate axes.
+        _ax[0].plot(x,P_behindmask,".")
+        _ax[0].set_ylabel("P_mask")
+    
+        _ax[0].set_xlabel("x (mm)") #check unit!!!
+    
+        _ax[1].plot(_X,P_screen,".")
+        _ax[1].set_ylabel("P_screen")
+        _ax[1].set_xlabel("X (m)") #check unit!!!
+
+
+    _dX = _X[1]-_X[0]
+    plt.tight_layout()
+    plt.show()
+
+    #checking that the probabilities integrate to 1
+    print(f"P_mask integrated is {np.sum(P_behindmask*_dx)}")
+    print(f"P_screen integrated is {np.sum(P_screen*_dX)}")
+
     return
 
 
